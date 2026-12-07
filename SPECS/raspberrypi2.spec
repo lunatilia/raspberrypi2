@@ -1,5 +1,5 @@
-%global commit_firmware_long 8afbe608658d2ad0093df191afb6135d6a8326bc
-%global commit_linux_long 5341e6a36944546b4edf717d5a116ebdfb997743
+%global commit_firmware_long d38af811ee125d19492fc0666a29477619b2bc07
+%global commit_linux_long 75fdb7c4ce1c70a8febfb4ecded4067b2786bebc
 
 # Disable debuginfo, since we package a stripped upstream binary.
 %global debug_package %{nil}
@@ -29,7 +29,7 @@ ExclusiveArch: aarch64
 %endif
 
 %define kversion 6.12
-%define patchlevel 67
+%define patchlevel 120
 %define specversion %{kversion}.%{patchlevel}
 %define specrelease %{?extra_version}%{?dist}
 %define pkg_release %{local_version}+%{?dist}
@@ -304,7 +304,10 @@ cp $(ls -1 /boot/config-kernel-*-%{local_version}+*|sort -V|tail -1) /boot/confi
 %doc /boot/LICENCE.broadcom
 
 %changelog
-* Fri Jan 30 2026 Mitsuki Shirase <mainainer@celos.dev> - 6.12.67-1
+* Mon Dec 7 2026 Mitsuki Shirsae <maintainer@celos.dev> - 6.12.120-1
+- Update to version v6.12.120
+
+* Fri Jan 30 2026 Mitsuki Shirase <maitainer@celos.dev> - 6.12.67-1
 - Update to version v6.12.67
 
 * Wed May 28 2025 Mitsuki Shirase <maintainer@celos.dev> - 6.12.30-1
