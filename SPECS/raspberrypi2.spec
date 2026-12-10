@@ -1,5 +1,5 @@
-%global commit_firmware_long d38af811ee125d19492fc0666a29477619b2bc07
-%global commit_linux_long 75fdb7c4ce1c70a8febfb4ecded4067b2786bebc
+%global commit_firmware_long 74dbb88c307794a1675eca03a66d63bf304fd5ef
+%global commit_linux_long f8b8166895782b81d2e3fb5cc08ee0320298bd98
 
 # Disable debuginfo, since we package a stripped upstream binary.
 %global debug_package %{nil}
@@ -28,8 +28,8 @@ ExclusiveArch: aarch64
 %error "Unsupported architecture"
 %endif
 
-%define kversion 6.12
-%define patchlevel 120
+%define kversion 6.18
+%define patchlevel 67
 %define specversion %{kversion}.%{patchlevel}
 %define specrelease %{?extra_version}%{?dist}
 %define pkg_release %{local_version}+%{?dist}
@@ -65,7 +65,6 @@ BuildRequires:  devtoolset-8-make
 %endif
 
 # Compile with SELinux but disable per default
-Patch100:       bcm2709_selinux_config.patch
 Patch101:       bcm2711_selinux_config.patch
 Patch102:       bcm2712_selinux_config.patch
 
@@ -130,10 +129,8 @@ git config gc.auto 0
 git add .
 git commit -a -q -m "baseline"
 
-#git am %{PATCH100}
 #git am %{PATCH101}
 #git am %{PATCH102}
-git apply %{PATCH100}
 git apply %{PATCH101}
 git apply %{PATCH102}
 
@@ -304,6 +301,9 @@ cp $(ls -1 /boot/config-kernel-*-%{local_version}+*|sort -V|tail -1) /boot/confi
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Wed Dec 9 2026 Mitsuki Shirase <maintainer@celos.dev> - 6.18.67-1
+- Update to version v6.18.67
+
 * Mon Dec 7 2026 Mitsuki Shirsae <maintainer@celos.dev> - 6.12.120-1
 - Update to version v6.12.120
 
